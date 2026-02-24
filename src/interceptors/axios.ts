@@ -30,6 +30,7 @@ api.interceptors.response.use(
     // Ejemplo: Si el servidor da 401, podrías redirigir al login
     if (error.response?.status === 401) {
       console.error("No autorizado");
+      localStorage.removeItem("token")
     }
     return Promise.reject(error);
   },
